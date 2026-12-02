@@ -499,6 +499,13 @@ def test_chop_datafunc():
     assert sorted(t)[0] == Interval(0, 3, 'oldlimit: 10, islower: True')
     assert sorted(t)[1] == Interval(7, 10, 'oldlimit: 0, islower: False')
 
+    t = IntervalTree([Interval(0, 7), Interval(7, 10, 'untouched')])
+    t.chop(3, 7, datafunc)
+    assert sorted(t) == [
+        Interval(0, 3, 'oldlimit: 7, islower: True'),
+        Interval(7, 10, 'untouched'),
+    ]
+
     t = IntervalTree([Interval(0, 10)])
     t.chop(0, 7, datafunc)
     assert len(t) == 1

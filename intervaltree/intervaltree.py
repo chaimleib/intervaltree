@@ -506,7 +506,7 @@ class IntervalTree(MutableSet):
         """
         insertions = set()
         begin_hits = [iv for iv in self.at(begin) if iv.begin < begin]
-        end_hits = self.at(end)
+        end_hits = [iv for iv in self.at(end) if iv.begin < end]
 
         if datafunc:
             for iv in begin_hits:
