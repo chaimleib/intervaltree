@@ -71,6 +71,9 @@ class Interval(namedtuple('IntervalBase', ['begin', 'end', 'data'])):
             i0 = max(self.begin, begin)
             i1 = min(self.end, end)
             return i1 - i0
+        if not hasattr(begin, 'begin'):
+            # a bare point has zero width, so the overlap size is 0
+            return 0
         # assume the type is interval, in other cases, an exception will be thrown
         i0 = max(self.begin, begin.begin)
         i1 = min(self.end, begin.end)

@@ -49,6 +49,17 @@ def test_interval_overlaps_size_interval():
     assert not iv0.overlap_size(iv9)
 
 
+def test_interval_overlaps_size_point():
+    # A point has zero width, so its overlap size is 0 whether or not it
+    # falls inside the interval. A contained point used to raise
+    # AttributeError instead of returning 0.
+    assert iv0.overlap_size(0) == 0
+    assert iv0.overlap_size(5) == 0
+    assert iv0.overlap_size(10) == 0
+    assert iv0.overlap_size(-3) == 0
+    assert iv0.overlap_size(20) == 0
+
+
 def test_interval_overlap_interval():
     assert iv0.overlaps(iv0)
     assert not iv0.overlaps(iv1)
