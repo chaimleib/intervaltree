@@ -61,13 +61,13 @@ Features
     * `tree.overlap(begin, end)`          (same as previous)
 
 * Envelop queries
-    * `tree.envelop(begin, end)`
+    * `tree.envelop(begin, end)`          (returns intervals inside `[begin, end)`, i.e. `iv.begin >= begin and iv.end <= end`)
 
 * Membership queries
-    * `interval_obj in tree`              (this is fastest, O(1))
-    * `tree.containsi(begin, end, data)`
-    * `tree.overlaps(point)`
-    * `tree.overlaps(begin, end)`
+    * `interval_obj in tree`              (fastest, O(1); exact match on `begin`, `end`, and `data`)
+    * `tree.containsi(begin, end, data)`  (exact match shortcut for `Interval(begin, end, data) in tree`, O(1))
+    * `tree.overlaps(point)`              (whether any interval in `tree` contains `point`)
+    * `tree.overlaps(begin, end)`         (whether any interval in `tree` overlaps `[begin, end)`)
 
 * Iterable
     * `for interval_obj in tree:`
@@ -185,11 +185,46 @@ Examples
 
     ```
 
-    To only return intervals that are completely enveloped by the search range:
+    To return intervals in the tree that are completely enveloped by the search range:
 
     ``` python
     >>> sorted(t.envelop(1, 5))
     [Interval(1, 2, '1-2')]
+
+    ```
+
+    To check the inverse direction (whether an interval in the tree completely contains a query interval):
+
+    ``` python
+    >>> q = Interval(5, 7)
+    >>> any(iv.contains_interval(q) for iv in t.overlap(q))
+    True
+
+    ```
+
+* Membership queries
+
+    `in` and `containsi()` test for exact `Interval` membership (`begin`, `end`, and `data` must all match, with `data` defaulting to `None`):
+
+    ``` python
+    >>> Interval(1, 2, '1-2') in t
+    True
+    >>> Interval(1, 2) in t
+    False
+    >>> t.containsi(1, 2, '1-2')
+    True
+    >>> t.containsi(1, 2)
+    False
+
+    ```
+
+    Use `overlaps()` to test whether any interval in the tree overlaps a point or range:
+
+    ``` python
+    >>> t.overlaps(1, 5)
+    True
+    >>> t.overlaps(2, 4)
+    False
 
     ```
 
