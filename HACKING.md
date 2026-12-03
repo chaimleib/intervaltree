@@ -40,6 +40,8 @@ On systems using `dnf`, readline-devel also includes ncurses-devel.
 apt-get install libreadline-dev libncurses5-dev
 # OR
 dnf install readline-devel
+# OR
+zypper install readline-devel ncurses-devel
 ```
 
 More information about suggested packages is listed at
