@@ -110,6 +110,17 @@ def test_distance_to_point():
     assert iv0.distance_to(15) == 5
 
 
+def test_interval_overlap_size_point():
+    # A point argument should return a defined size, not raise AttributeError.
+    # An interior point lies within the interval, so the overlap spans the
+    # whole interval; boundary and exterior points do not overlap it.
+    assert iv0.overlap_size(5) == 10
+    assert iv0.overlap_size(0) == 10
+    assert iv0.overlap_size(10) == 0
+    assert iv0.overlap_size(15) == 0
+    assert iv0.overlap_size(-5) == 0
+
+
 if __name__ == "__main__":
     import pytest
     pytest.main([__file__, '-v'])

@@ -71,7 +71,9 @@ class Interval(namedtuple('IntervalBase', ['begin', 'end', 'data'])):
             i0 = max(self.begin, begin)
             i1 = min(self.end, end)
             return i1 - i0
-        # assume the type is interval, in other cases, an exception will be thrown
+        if not isinstance(begin, Interval):
+            # case begin is a point
+            return self.end - self.begin if self.contains_point(begin) else 0
         i0 = max(self.begin, begin.begin)
         i1 = min(self.end, begin.end)
         return i1 - i0
