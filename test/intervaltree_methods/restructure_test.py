@@ -518,6 +518,48 @@ def test_chop_datafunc():
     assert len(t) == 0
 
 
+def test_chop_datafunc_boundary_non_overlapping():
+    called_on = []
+
+    def datafunc(iv, islower):
+        called_on.append((iv, islower))
+        return "CHANGED"
+
+    t = IntervalTree.from_tuples([(5, 8, 'x')])
+    t.chop(0, 5, datafunc)
+    t.verify()
+    assert t == IntervalTree([Interval(5, 8, 'x')])
+    assert called_on == []
+
+    # Zero-width chop at interval begin should also leave it untouched
+    t = IntervalTree.from_tuples([(5, 8, 'x')])
+    t.chop(5, 5, datafunc)
+    t.verify()
+    assert t == IntervalTree([Interval(5, 8, 'x')])
+    assert called_on == []
+
+    # Mixed tree: intervals ending at begin or starting at end remain untouched
+    t = IntervalTree.from_tuples([
+        (0, 3, 'before'),
+        (1, 4, 'over_begin'),
+        (3, 5, 'inside'),
+        (4, 7, 'over_end'),
+        (5, 8, 'at_end'),
+    ])
+    t.chop(3, 5, datafunc)
+    t.verify()
+    assert sorted(t) == [
+        Interval(0, 3, 'before'),
+        Interval(1, 3, 'CHANGED'),
+        Interval(5, 7, 'CHANGED'),
+        Interval(5, 8, 'at_end'),
+    ]
+    assert called_on == [
+        (Interval(1, 4, 'over_begin'), True),
+        (Interval(4, 7, 'over_end'), False),
+    ]
+
+
 # -----------------------------------------------------------------------------
 # SLICE
 # -----------------------------------------------------------------------------
