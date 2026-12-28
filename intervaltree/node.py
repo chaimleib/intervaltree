@@ -180,7 +180,14 @@ class Node(object):
 
         # Some intervals may overlap both self.x_center and save.x_center
         # Promote those to the new tip of the tree
-        promotees = [iv for iv in save[light].s_center if save.center_hit(iv)]
+        promotees = []
+        stack = [save[light]]
+        while stack:
+            node = stack.pop()
+            if node is None:
+                continue
+            promotees.extend(iv for iv in node.s_center if save.center_hit(iv))
+            stack.extend((node.left_node, node.right_node))
         if promotees:
             for iv in promotees:
                 save[light] = save[light].remove(iv)  # may trigger pruning
