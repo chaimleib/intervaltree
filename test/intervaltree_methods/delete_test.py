@@ -131,5 +131,16 @@ def test_emptying_clear():
     t.clear()
 
 
+
+
+def test_remove_existing_after_earlier_removals():
+    starts = [*range(29, 43), *range(64, 89), *range(112, 126), *range(127, 138), *range(171, 187), 208, *range(210, 219), *range(220, 235), 256, *range(258, 264), *range(268, 283)]
+    t = IntervalTree(Interval(x, x + 24) for x in starts)
+    for x in [258, 282, 263, 262, 186, 260, 261, 234, 256, 208, 259]:
+        t.remove(Interval(x, x + 24))
+    assert Interval(65, 89) in t
+    t.remove(Interval(65, 89))
+    assert Interval(65, 89) not in t
+
 if __name__ == "__main__":
     pytest.main([__file__, '-v'])
